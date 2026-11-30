@@ -4,3 +4,10 @@ playwright-report/
 dist/
 release/
 backups/
+
+# Local agent configuration and duplicated upload staging
+.agents/
+.codex/
+.impeccable/
+attachments/
+references/
