@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {emi,area,stampDuty,eligibility,rentBuy} from '../src/tools/calculations.js';
+const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+near(emi(120000,0,1).payment,10000);near(emi(5000000,8.5,20).payment,43391.161656,0.01);
+near(emi(5000000,8.5,20).series.at(-1).balance,0,.01);
+near(area(1000,'sqft','sqm'),92.90304);near(area(1,'acre','sqft'),43560);near(area(area(43,'sqyd','sqm'),'sqm','sqyd'),43);
+assert.deepEqual(stampDuty(100,120,5,2),{basis:120,duty:6,registration:2,total:8});
+near(eligibility(100000,10000,40,0,10).principal,3600000);near(eligibility(100,90,40,8,10).principal,0);
+const r=rentBuy(120000,100,0,1,1000,0,0,2,0);near(r.buy,120000);near(r.rent,24000);near(r.payment,0);
+assert.throws(()=>emi(-1,0,1));assert.throws(()=>area(1,'x','sqm'));assert.throws(()=>rentBuy(100,101,0,1,1,0,0,1,0));
+console.log('14 numerical and input-validation checks passed.');

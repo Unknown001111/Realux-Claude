@@ -1,0 +1,72 @@
+/* V19: isolated, normal-flow business journey. Special-effect colours are never global brand tokens. */
+:root{--route-base:#655A7C;--route-fill:#BC96E6;--effect-pale:#D8C7E5;--effect-amethyst:#AB92BF;--effect-deep:#210B2C;--reveal-before:var(--effect-pale);--reveal-flash:var(--effect-deep)}
+body.dark{--reveal-before:var(--effect-deep);--reveal-flash:var(--effect-amethyst)}
+#businessField{--ink:#0E0E10;--muted:#565660;--line:#C9C9D2;--surface:#E5E5EA;--accent:#433075;background:#F2F2F5;color:var(--ink);isolation:isolate;overflow:clip;padding:0 0 clamp(86px,14vw,180px);border-top:1px solid var(--line)}
+body.dark #businessField{--ink:#F2F2F5;--muted:#9A9AA6;--line:#3E3E45;--surface:#232327;--accent:#A58CF4;background:#0E0E10}
+#businessField .ribbon-intro{max-width: min(70%,860px);margin:0 auto;padding:clamp(68px,12vw,160px) 0 clamp(45px,7vw,90px);z-index:1;pointer-events:none}
+#businessField .ribbon-intro h2{color:var(--ink);font-size:clamp(32px,5vw,72px);max-width:12ch;line-height:.99;margin:12px 0 20px}
+#businessField .ribbon-intro p{max-width:40ch;background:var(--bg);padding:5px 0;box-decoration-break:clone}
+#businessField .ribbon-eyebrow{color:var(--muted)}
+#businessField .journey-ribbon{z-index:0;overflow:visible;pointer-events:none}
+#businessField .journey-ribbon path{stroke-width:clamp(13px,2.1vw,32px);stroke-linejoin:round;stroke-linecap:round;fill:none}
+#businessField .journey-ribbon .ribbon-track{display:none}
+#businessField .journey-ribbon .ribbon-progress{stroke:var(--route-fill);opacity:1;stroke-dasharray:none;stroke-dashoffset:0}
+#businessField .stack-anchor{height:0}
+#businessField .scroll-stack__slot,#businessField[data-static=true] .scroll-stack__slot{position:relative;top:auto;z-index:1;width:min(78%,900px);margin:0 auto clamp(115px,16vw,240px);padding-top:clamp(76px,8vw,110px);scroll-margin-top:calc(var(--nav) + 18px)}
+#businessField .scroll-stack__slot:last-of-type{margin-bottom:0}
+#businessField .scroll-stack__end{height:0!important}
+#businessField .journey-node{position:absolute;top:0;left:50%;width:clamp(62px,6vw,88px);height:clamp(62px,6vw,88px);transform:translateX(-50%);display:grid;place-items:center;pointer-events:none;--pop:0;--unfold:0;z-index:2}
+#businessField .journey-node .stack-mark{position:static!important;width:100%;height:100%;padding:9px;fill:var(--route-fill);background:transparent!important;border-radius:0!important;opacity:clamp(0,var(--unfold),1)!important;visibility:visible!important;transform:scale(calc(.82 + var(--pop)*.18));overflow:visible;filter:none!important}
+/* The node's small neutral backing emerges with it, hiding the strip only after the shape begins unfolding. */
+#businessField .journey-node:before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--bg);opacity:var(--unfold);transform:scale(calc(.55 + var(--pop)*.45));z-index:-1}
+#businessField .chapter.scroll-stack-card{margin:0;padding:clamp(22px,3.4vw,44px);min-height:0;display:block;isolation:isolate;transform:none!important;filter:none!important;overflow:visible;border-radius:28px;pointer-events:auto}
+#businessField .chapter-inner{padding:0!important;width:100%;max-width:none;border:0!important;opacity:1!important;transform:none!important}
+#businessField .stack-surface{clip-path:none!important;border-radius:inherit;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 38px #0e0e1010;overflow:hidden}
+#businessField .stack-heading{margin:0;min-height:0;padding:0;display:block}
+#businessField .stack-heading .kicker{color:var(--muted);margin-bottom:12px}
+#businessField .stack-heading h2{color:var(--ink);font-size:clamp(28px,4.3vw,57px);margin:0;line-height:1.03}
+#businessField .description{color:var(--muted);font-size:clamp(14px,1.4vw,17px);margin:12px 0 14px}
+#businessField .niche-tags li{color:var(--ink);background:transparent;border-color:var(--line);padding:5px 9px}
+#businessField .list-header{margin:22px 0 10px;color:var(--ink)}
+#businessField .listings{gap:18px 16px}
+#businessField .listing .art{aspect-ratio:1.75;max-height:none;border-radius:15px}
+#businessField .listingtext{color:var(--ink);padding:8px 0 0}
+#businessField .listingtext strong{font-size:clamp(13px,1.3vw,17px)}
+#businessField .listingtext small{color:var(--muted);font-size:11px}
+#businessField .bounce-more{margin:24px auto 0;color:var(--ink)}
+#businessField .bounce-fan{height:clamp(82px,9vw,124px);width:clamp(210px,28vw,340px);--fan-step:clamp(32px,3.6vw,50px)}
+#businessField .bounce-more .bounce-tile{width:clamp(74px,8vw,112px);height:clamp(74px,8vw,112px);border-color:var(--bg)}
+/* Liquid wash: an organic solid shape behind content, composited via transform and opacity, no backdrop filters. */
+#businessField .fluid-wash{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:145%;aspect-ratio:1;pointer-events:none;background:var(--lavender);border-radius:43% 57% 62% 38% / 49% 39% 61% 51%;opacity:0;transform:translate(-50%,-50%) scale(.06) rotate(-18deg);transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .4s ease}
+@media(hover:hover) and (pointer:fine){#businessField .fluid-hover .fluid-wash{opacity:.075;transform:translate(-50%,-50%) scale(1) rotate(14deg)}}
+#businessField .fluid-pressed .fluid-wash{opacity:.13;transform:translate(-50%,-50%) scale(.8) rotate(24deg);transition-duration:.22s}
+html[data-motion-frozen=true] #businessField .fluid-wash{animation-play-state:paused}
+/* Per-word scroll-driven colour sweep, final ink remains clean and solid. */
+.final-reveal .reveal-word{display:inline-block;color:var(--ink)}
+@supports(-webkit-background-clip:text){.final-reveal .reveal-word[data-phase=waiting]{color:var(--reveal-before)}.final-reveal .reveal-word[data-phase=moving]{color:transparent;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) max(0%,calc(var(--sweep) - 12%)),var(--reveal-flash) var(--sweep),var(--reveal-before) min(100%,calc(var(--sweep) + 9%)));background-clip:text;-webkit-background-clip:text}.final-reveal .reveal-word[data-phase=done]{color:var(--ink)}}
+#end{padding-top:clamp(65px,10vw,140px);padding-bottom:clamp(80px,13vw,160px)}
+#menuDialog .menu-trail{stroke:var(--route-fill);stroke-width:8px}
+@media(max-width:767px){#businessField{padding-bottom:96px}#businessField .ribbon-intro{max-width:82%;padding:70px 0 52px}#businessField .ribbon-intro h2{font-size:clamp(34px,10vw,52px)}#businessField .scroll-stack__slot{width:calc(100% - 56px);margin-bottom:124px;padding-top:78px}#businessField .chapter.scroll-stack-card{padding:15px;border-radius:22px}#businessField .stack-heading h2{font-size:clamp(24px,7vw,34px)}#businessField .description{font-size:13px}#businessField .listing .art{aspect-ratio:1.25;border-radius:10px}#businessField .listings{gap:13px 9px}#businessField .listingtext strong{font-size:12px}#businessField .listingtext small{font-size:10px}#businessField .bounce-more{margin-top:20px}#businessField .niche-tags li{font-size:10px}#businessField .list-header{margin-top:17px}}
+@media(prefers-reduced-motion:reduce){#businessField .journey-ribbon .ribbon-progress{stroke-dashoffset:0!important}#businessField .fluid-wash{display:none}.final-reveal .reveal-word{color:var(--ink)!important;background:none!important}}
+/* Keep the icon integrated with the line, rather than a black circular button. */
+#businessField .scroll-stack__slot .journey-node .stack-mark{background:transparent!important;padding:7px;transform:scale(calc(.72 + var(--pop)*.28));stroke:var(--route-base);stroke-width:1.5px;stroke-linejoin:round}
+#businessField .journey-node:before{background:#F2F2F5;border-radius:24%}
+body.dark #businessField .journey-node:before{background:#0E0E10}
+body.dark #businessField .scroll-stack__slot .journey-node .stack-mark{stroke:none}
+#businessField .bounce-label{color:var(--ink)}
+#businessField .ribbon-intro p{background:transparent}
+@media(min-width:768px){#businessField .scroll-stack__slot{width:min(78%,850px)}#businessField .chapter.scroll-stack-card{padding:30px 36px}#businessField .listing .art{aspect-ratio:2.2;max-height:180px}#businessField .bounce-fan{height:98px}#businessField .bounce-more .bounce-tile{width:92px;height:92px}}
+#businessField .listing .art:after{content:'';position:absolute;inset:-35%;background:var(--lavender);border-radius:38% 62% 52% 48%;transform:translate(-90%,50%) rotate(-22deg);opacity:0;transition:transform .40s cubic-bezier(.2,.75,.25,1),opacity .30s ease;pointer-events:none}
+@media(hover:hover) and (pointer:fine){#businessField .listing:hover .art:after{opacity:.12;transform:translate(-28%,28%) rotate(9deg)}}
+#businessField .listing:active .art:after{opacity:.20;transform:translate(0,0) rotate(15deg)}
+@media(prefers-reduced-motion:reduce){#businessField .listing .art:after{display:none}}
+#menuDialog .menu-track{fill:none;stroke:var(--route-base);stroke-width:8px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#businessField .journey-node:before{inset:10%}
+/* V20: route geometry owns the category contours, no independent icon backing. */
+#businessField .journey-node:before{display:none}
+#businessField .journey-node{overflow:visible;display:block}
+#businessField .journey-ribbon .ribbon-contour{stroke:none;fill:var(--route-fill)}
+#businessField .scroll-stack__slot{padding-top:clamp(118px,13vw,155px)}
+.journey-banner{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--route-fill);color:#210B2C;font-size:clamp(12px,1.5vw,17px);font-weight:650;padding:6px 14px;border-radius:4px;clip-path:inset(0 100% 0 0)}
+:root{--reveal-before:#756080}body.dark{--reveal-before:#A38EAF}
+@supports(-webkit-background-clip:text){.final-reveal .reveal-word[data-phase=moving]{background:linear-gradient(90deg,var(--ink) 0 var(--back),var(--reveal-flash) var(--back) var(--front),var(--reveal-before) var(--front) 100%);background-clip:text;-webkit-background-clip:text}}

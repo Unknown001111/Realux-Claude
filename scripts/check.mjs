@@ -1,0 +1,3 @@
+import { readdir,readFile,access } from 'node:fs/promises';import {execFileSync} from 'node:child_process';import path from 'node:path';
+async function walk(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const f=path.join(dir,ent.name);if(ent.isDirectory())await walk(f);else if(f.endsWith('.js')||f.endsWith('.mjs')){execFileSync(process.execPath,['--check',f]);const source=await readFile(f,'utf8');for(const match of source.matchAll(/(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g))await access(path.resolve(path.dirname(f),match[1]));}}}
+await walk('src');await walk('scripts');console.log('Syntax and local module references passed.');

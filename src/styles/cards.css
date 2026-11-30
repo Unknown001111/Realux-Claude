@@ -1,0 +1,113 @@
+/* V28: two card families. Product businesses get listing cards (one featured, three rows).
+   Service businesses get profile cards. Both are whole-card buttons; nothing swipes. */
+#businessField .listings.pl-grid,#businessField .listings.sv-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;margin:0;padding:0;overflow:visible}
+#businessField .listing.pl-card,#businessField .listing.sv-card{position:relative;display:block;width:auto;min-width:0;margin:0;padding:0;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:hidden;transition:none}
+#businessField .listing:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#businessField .listing .stock-photo{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+#businessField .listing .art::after{content:none}
+#businessField .listing .art>svg,#businessField .listing .art>img:not(.stock-photo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Listing cards: featured ---------- */
+#businessField .listing.pl-hero{aspect-ratio:4/5;border-radius:30px;border-color:transparent;color:#F2F2F5}
+#businessField .pl-hero .art.pl-art{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;background:var(--surface);color:var(--ink)}
+#businessField .pl-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,16,.94) 0,rgba(14,14,16,.74) 30%,rgba(14,14,16,.12) 62%,rgba(14,14,16,0) 74%)}
+#businessField .pl-badge{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:999px;background:#F2F2F5;color:#0E0E10;font:600 12px/1 var(--text)}
+#businessField .pl-badge svg{width:13px;height:13px;fill:#A58CF4}
+#businessField .pl-go{position:absolute;right:14px;top:14px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F2F2F5;color:#0E0E10;font-size:16px;line-height:1;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .25s,color .25s}
+#businessField .pl-info{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:5px;padding:20px 20px 16px}
+#businessField .pl-hero .pl-price b{font:700 clamp(32px,9vw,40px)/1 var(--display);letter-spacing:-.05em}
+#businessField .pl-hero .pl-price i{margin-left:8px;font:500 13px var(--text);font-style:normal;opacity:.72}
+#businessField .pl-hero .pl-name{margin-top:6px;font:650 19px/1.15 var(--display);letter-spacing:-.025em}
+#businessField .pl-hero .pl-place{font-size:13.5px;opacity:.74}
+#businessField .pl-specs{display:flex;margin-top:12px}
+#businessField .pl-specs span{display:block;padding:0 16px;border-left:1px solid rgba(242,242,245,.26)}
+#businessField .pl-specs span:first-child{padding-left:0;border-left:0}
+#businessField .pl-specs b{display:block;font:650 15px/1.2 var(--text)}
+#businessField .pl-specs i{display:block;margin-top:2px;font:500 11.5px/1.2 var(--text);font-style:normal;opacity:.66}
+#businessField .pl-by{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(242,242,245,.2);font-size:12px;opacity:.78}
+#businessField .pl-by u{text-underline-offset:2px}
+
+#businessField .pl-hero .pl-info,#businessField .pl-hero .pl-info *{color:#F2F2F5}
+#businessField .pl-hero .pl-badge,#businessField .pl-hero .pl-badge *{color:#0E0E10}
+
+/* ---------- Listing cards: rows ---------- */
+#businessField .listing.pl-row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:28px}
+#businessField .pl-row .art.pl-art{position:relative;width:104px;height:104px;max-height:none;aspect-ratio:1;border-radius:21px;overflow:hidden;background:var(--surface);color:var(--ink)}
+#businessField .pl-rowbody{display:flex;flex-direction:column;gap:3px;min-width:0}
+#businessField .pl-tag{font:600 11px/1.2 var(--text);color:var(--accent)}
+#businessField .pl-row .pl-name{font:650 17px/1.15 var(--display);letter-spacing:-.03em;color:var(--ink)}
+#businessField .pl-row .pl-place{font-size:12.5px;line-height:1.3;color:var(--muted)}
+#businessField .pl-rowfoot{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin-top:6px}
+#businessField .pl-row .pl-price b{font:700 17px/1 var(--display);letter-spacing:-.035em}
+#businessField .pl-row .pl-price i{margin-left:4px;font:500 11.5px var(--text);font-style:normal;color:var(--muted)}
+#businessField .pl-facts{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--muted)}
+#businessField .pl-row .pl-go{display:none}
+
+/* ---------- Profile cards ---------- */
+#businessField .listing.sv-card{border-radius:32px}
+#businessField .sv-card .art.sv-art{position:relative;display:block;width:100%;height:158px;max-height:none;aspect-ratio:auto;border-radius:0;background:var(--surface);color:var(--ink);-webkit-mask-image:linear-gradient(to bottom,#000 38%,transparent 100%);mask-image:linear-gradient(to bottom,#000 38%,transparent 100%)}
+#businessField .sv-badge{position:absolute;left:14px;top:14px;z-index:2;padding:7px 12px;border-radius:999px;background:var(--bg);color:var(--ink);font:600 11.5px/1 var(--text)}
+#businessField .sv-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;margin-top:-34px;padding:0 20px 18px}
+#businessField .sv-avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#E1D9F6;color:#433075;border:4px solid var(--bg);font:700 22px/1 var(--display);letter-spacing:-.03em}
+body.dark #businessField .sv-avatar{background:color-mix(in srgb,#A58CF4 34%,#0E0E10);color:#F2F2F5}
+#businessField .sv-head{display:block;margin-top:8px}
+#businessField .sv-firm{display:block;font:650 clamp(23px,6.4vw,27px)/1.08 var(--display);letter-spacing:-.04em}
+#businessField .sv-tag{display:block;margin-top:5px;color:var(--muted);font-size:14.5px;line-height:1.4}
+#businessField .sv-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:var(--muted);font-size:12.5px}
+#businessField .sv-meta span{display:inline-flex;align-items:center;gap:6px}
+#businessField .sv-meta svg{width:14px;height:14px;flex:none}
+#businessField .sv-foot{display:flex;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#businessField .sv-stats{display:flex;min-width:0}
+#businessField .sv-stats>span{display:block;padding:0 12px;border-left:1px solid var(--line);white-space:nowrap}
+#businessField .sv-stats>span:first-child{padding-left:0;border-left:0}
+#businessField .sv-stats b{display:flex;align-items:center;gap:4px;font:650 15px/1.2 var(--text)}
+#businessField .sv-stats svg{width:13px;height:13px;fill:var(--ink)}
+#businessField .sv-stats i{display:block;margin-top:2px;font:500 11.5px/1.2 var(--text);font-style:normal;color:var(--muted)}
+#businessField .sv-cta{position:absolute;z-index:2;right:14px;top:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 5px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13.5px/1 var(--text)}
+#businessField .sv-cta span{display:none}
+#businessField .sv-cta em{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:15px;font-style:normal;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- Call to action ---------- */
+#businessField .biz-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;margin:clamp(16px,2.2vw,24px) 0 0;padding:0 8px 0 24px;border:0;border-radius:999px;background:var(--accent-fill,#433075);color:var(--accent-ink,#F2F2F5);font:650 15px/1 var(--text);text-align:left}
+body.dark #businessField .biz-cta{--accent-fill:#A58CF4;--accent-ink:#0E0E10}
+#businessField .biz-cta-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#businessField .biz-cta-arrow{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-ink,#F2F2F5);color:var(--accent-fill,#433075);font-size:17px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+#businessField .listing:active .pl-go,#businessField .listing:active .sv-cta em{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){
+ #businessField .listing:hover .stock-photo{transform:scale(1.045)}
+ #businessField .listing:hover .pl-go{background:var(--accent-fill,#433075);color:var(--accent-ink,#F2F2F5);transform:rotate(45deg)}
+ body.dark #businessField .listing:hover .pl-go{background:#A58CF4;color:#0E0E10}
+ #businessField .pl-row:hover .pl-go{background:var(--accent-fill,#433075);color:#F2F2F5}
+ #businessField .sv-card:hover .sv-cta em{transform:rotate(45deg)}
+ #businessField .biz-cta:hover .biz-cta-arrow{transform:rotate(45deg)}
+}
+
+/* ---------- Wider screens ---------- */
+@media(min-width:760px){
+ #businessField .listings.pl-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+ #businessField .listing.pl-hero{grid-row:1/4;aspect-ratio:auto;min-height:560px}
+ #businessField .pl-hero .pl-info{padding:26px 26px 20px}
+ #businessField .pl-hero .pl-price b{font-size:46px}
+ #businessField .listing.pl-row{grid-template-columns:132px minmax(0,1fr) auto;padding:8px 18px 8px 8px}
+ #businessField .pl-row .pl-go{display:grid;position:static;width:36px;height:36px;background:var(--surface);color:var(--ink)}
+ #businessField .pl-row .art.pl-art{width:132px;height:100%;min-height:128px;aspect-ratio:auto}
+ #businessField .pl-row .pl-name{font-size:19px}
+
+ #businessField .listings.sv-stack{gap:12px}
+ #businessField .listing.sv-card{min-height:292px;border-radius:36px}
+ #businessField .sv-card .art.sv-art{position:absolute;top:0;right:0;bottom:0;width:50%;height:auto;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 40%,transparent 100%)}
+ #businessField .sv-card.sv-flip .art.sv-art{right:auto;left:0;-webkit-mask-image:linear-gradient(to right,#000 40%,transparent 100%);mask-image:linear-gradient(to right,#000 40%,transparent 100%)}
+ #businessField .sv-badge{left:auto;right:18px;top:18px}
+ #businessField .sv-cta{top:auto;bottom:22px;right:calc(40% + 30px)}
+ #businessField .sv-card.sv-flip .sv-cta{right:30px}
+ #businessField .sv-foot{padding-right:150px}
+ #businessField .sv-card.sv-flip .sv-badge{right:auto;left:18px}
+ #businessField .sv-body{width:60%;min-height:292px;margin:0;padding:28px 30px 24px}
+ #businessField .sv-card.sv-flip .sv-body{margin-left:auto}
+ #businessField .sv-head{margin-top:6px}
+ #businessField .sv-firm{font-size:30px}
+ #businessField .sv-foot{margin-top:auto}
+ #businessField .sv-cta{padding:0 6px 0 20px}
+ #businessField .sv-cta span{display:inline}
+}
+@media(prefers-reduced-motion:reduce){#businessField .listing .stock-photo,#businessField .pl-go,#businessField .sv-cta em,#businessField .biz-cta-arrow{transition:none}}

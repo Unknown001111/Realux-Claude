@@ -1,0 +1,60 @@
+/* V27: stack cards, route stroke, name animation, theme switch. Loaded last; it replaces the older business-card rules. */
+:root{--wisteria:#BC96E6}
+#businessField{--node:clamp(78px,7.6vw,108px);--gap:clamp(250px,30vw,380px);--bg:#F2F2F5}
+body.dark #businessField{--bg:#0E0E10}
+
+/* ---------- Route: icon, name, card ---------- */
+#businessField .scroll-stack__slot{width:min(calc(100% - 44px),880px);margin:0 auto var(--gap);padding-top:calc(var(--node) + clamp(14px,2vw,22px))}
+#businessField .journey-node{width:var(--node);height:var(--node)}
+#businessField .biz-title{position:relative;z-index:2;margin:0 auto clamp(22px,3vw,34px);max-width:min(100%,940px);color:var(--ink);font:800 clamp(30px,8.4vw,72px)/.96 var(--display);letter-spacing:-.05em;text-transform:uppercase;text-align:center;text-wrap:balance;perspective:500px}
+.nm-word{display:inline-block;white-space:nowrap}
+.nm-char{display:inline-block;transform-origin:center;backface-visibility:visible}
+.biz-title[data-state=waiting] .nm-char{opacity:0}
+
+#businessField .chapter.scroll-stack-card{--pad:clamp(14px,2.4vw,28px);padding:var(--pad);border-radius:clamp(26px,3vw,36px)}
+#businessField .stack-surface{border-radius:inherit;background:var(--surface);border:1px solid var(--line);box-shadow:none}
+#businessField .description{max-width:46ch;margin:2px auto 14px;text-align:center;color:var(--muted);font-size:clamp(14px,1.45vw,17px);line-height:1.5}
+#businessField .niche-tags{justify-content:center;gap:6px;margin:0 0 clamp(20px,2.8vw,30px)}
+#businessField .niche-tags li{padding:6px 11px;font-size:11.5px;line-height:1;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px}
+
+/* ---------- Route stroke: only the stretch being scrolled through is ever visible ---------- */
+#businessField .journey-ribbon .ribbon-ink{stroke:var(--route-fill,var(--wisteria));fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:none;stroke-dashoffset:0}
+#businessField .journey-ribbon .ribbon-contour{stroke:none;fill:var(--route-fill,var(--wisteria))}
+#businessField .journey-ribbon .ribbon-halo{fill:var(--bg);stroke:var(--bg);stroke-width:11px;stroke-linejoin:round}
+#businessField .biz-title{text-shadow:0 0 .22em var(--bg),0 0 .08em var(--bg)}
+
+/* ---------- REALUX wordmark: letters wait, then fan in (Skiper31 CharacterV3) ---------- */
+#arrival .word-art.wordmark-assembly{overflow:visible}
+.wordmark-assembly g>path{opacity:0;transform-box:fill-box;transform-origin:center;animation:none!important}
+
+/* ---------- Theme switch ---------- */
+#theme.theme-switch{position:relative;display:block;width:76px;min-width:76px;height:44px;padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#E1D9F6;transition:background .45s ease,border-color .45s ease}
+body.dark #theme.theme-switch{background:#232327}
+#theme.theme-switch:hover{background:#E1D9F6}body.dark #theme.theme-switch:hover{background:#232327}
+#theme .ts-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+#theme .ts-city{fill:#C9C9D2;transition:fill .45s ease}
+body.dark #theme .ts-city{fill:#0E0E10}
+#theme .ts-lights rect{fill:#F2F2F5;opacity:.75;transition:fill .35s ease,opacity .35s ease}
+body.dark #theme .ts-lights rect{fill:#A58CF4;opacity:1}
+#theme .ts-lights rect:nth-child(1){transition-delay:.25s}#theme .ts-lights rect:nth-child(2){transition-delay:.33s}#theme .ts-lights rect:nth-child(3){transition-delay:.29s}#theme .ts-lights rect:nth-child(4){transition-delay:.39s}#theme .ts-lights rect:nth-child(5){transition-delay:.31s}#theme .ts-lights rect:nth-child(6){transition-delay:.42s}#theme .ts-lights rect:nth-child(7){transition-delay:.36s}
+#theme .ts-stars circle{fill:#F2F2F5;opacity:0;transition:opacity .4s ease .2s}
+body.dark #theme .ts-stars circle{opacity:.9}
+#theme .ts-stars circle:nth-child(2){transition-delay:.3s}#theme .ts-stars circle:nth-child(3){transition-delay:.4s}#theme .ts-stars circle:nth-child(4){transition-delay:.5s}
+#theme .ts-knob{position:absolute;left:5px;top:6px;z-index:0;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#A58CF4;transform:translateX(0);transition:transform .6s cubic-bezier(.34,1.45,.5,1),background .45s ease}
+body.dark #theme .ts-knob{transform:translateX(36px);background:#F2F2F5}
+#theme .ts-bite{position:absolute;right:-13px;top:-9px;width:25px;height:25px;border-radius:50%;background:#232327;transform:translate(24px,-24px);transition:transform .6s cubic-bezier(.34,1.3,.5,1) .05s}
+body.dark #theme .ts-bite{transform:none}
+#theme.no-anim *,#theme.no-anim{transition:none!important}
+#theme.theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#theme.theme-switch:active{transform:scale(.97)}
+@property --vt-r{syntax:'<length>';inherits:false;initial-value:0px}
+html[data-theme-wipe=feather]::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html[data-theme-wipe=feather]::view-transition-new(root){mix-blend-mode:normal;animation:realux-theme-feather 1000ms cubic-bezier(.6,.08,.3,1) both;-webkit-mask-image:radial-gradient(circle at var(--theme-x) var(--theme-y),#000 calc(var(--vt-r) - 180px),transparent var(--vt-r));mask-image:radial-gradient(circle at var(--theme-x) var(--theme-y),#000 calc(var(--vt-r) - 180px),transparent var(--vt-r))}
+@keyframes realux-theme-feather{from{--vt-r:0px}to{--vt-r:var(--theme-reach)}}
+
+@media(prefers-reduced-motion:reduce){
+ html[data-theme-wipe=feather]::view-transition-new(root){animation:none;-webkit-mask-image:none;mask-image:none}
+ #theme.theme-switch,#theme.theme-switch *{transition-duration:.01s!important;transition-delay:0s!important}
+ #businessField .journey-ribbon .ribbon-trail{display:none}
+ .wordmark-assembly g>path{opacity:1}
+}

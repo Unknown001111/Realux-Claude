@@ -5,13 +5,20 @@
   "scripts": {
     "start": "python3 -m http.server 4173",
     "test": "playwright test",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test:calculations": "node tests/calculations.mjs"
   },
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@upstash/context7-mcp": "^4.9.1"
+    "@upstash/context7-mcp": "^4.9.1",
+    "esbuild": "^0.28.2"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@motionone/dom": "^10.18.0"
+  }
 }

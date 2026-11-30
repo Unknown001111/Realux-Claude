@@ -1,0 +1,18 @@
+/* V21: side-origin aperture, independent card flow. No snap, sticky or blur. */
+#businessField .chapter.scroll-stack-card.is-entering{clip-path:inset(0 var(--card-crop,0%) 0 0 round 24px);transform:translate3d(var(--card-shift,0px),0,0)!important}
+#businessField .chapter.scroll-stack-card.is-entering.enter-from-right{clip-path:inset(0 0 0 var(--card-crop,0%) round 24px)}
+#businessField .chapter.scroll-stack-card:focus-within{clip-path:none!important;transform:none!important}
+#businessField .journey-ribbon .ribbon-track,#businessField .journey-ribbon .ribbon-progress{stroke-width:clamp(15px,2.25vw,36px)}
+#businessField .scroll-stack__slot{margin-bottom:clamp(150px,18vw,260px)}
+#businessField .ribbon-intro{position:relative}
+#businessField .journey-banner{max-width:calc(100vw - 36px);text-align:center;white-space:normal;width:max-content}
+.scroll-reveal-word,.scroll-reveal-piece{display:inline-block}
+.scroll-reveal-piece{transform-origin:50% 85%;color:var(--ink)}
+.scroll-reveal-piece[data-phase=waiting]{color:var(--reveal-before)}
+.scroll-reveal-piece[data-phase=moving]{color:color-mix(in srgb,var(--reveal-flash) var(--reveal-glow),color-mix(in srgb,var(--ink) var(--reveal-settle),var(--reveal-before)))}
+.scroll-reveal-piece[data-phase=done]{color:var(--ink)}
+@media(max-width:767px){#businessField .scroll-stack__slot{margin-bottom:144px;width:min(calc(100% - 44px),540px)}#businessField .journey-ribbon .ribbon-track,#businessField .journey-ribbon .ribbon-progress{stroke-width:15px}}
+@media(prefers-reduced-motion:reduce){#businessField .chapter.scroll-stack-card.is-entering{clip-path:none;transform:none!important}.scroll-reveal-piece{transform:none!important;color:var(--ink)!important}}
+
+#businessField .ribbon-intro{padding-bottom:clamp(108px,13vw,168px)}
+@media(max-width:767px){#businessField .ribbon-intro{max-width:78%;padding-bottom:108px}}

@@ -1,0 +1,25 @@
+/* V17: one interactive DOM carousel; no competing GPU layer or click overlay. */
+html{scroll-behavior:auto}
+.flex-row{touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate}
+.flex-row.is-dragging,.flex-row.is-dragging *{cursor:grabbing!important}
+.flex-fallback{visibility:visible!important;pointer-events:auto!important;touch-action:pan-y}
+.flex-image{touch-action:pan-y;cursor:grab;backface-visibility:hidden;contain:paint;transform-origin:center;transition:none!important}
+.flex-image .art,.flex-image .art *{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.flex-image:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#galleryStage .intro-foot{justify-content:flex-end;gap:0;padding-inline:var(--gutter);min-height:32px}
+#menuDialog #pauseMotion{margin-top:18px;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:10px 16px;background:transparent;color:var(--ink)}
+/* The morph lives in the notch of its own card. Incoming cards never have an empty corner. */
+#businessField .scroll-stack__slot .stack-mark{opacity:1!important;background:#0E0E10;border-radius:0 0 14px 0;transition:none!important;filter:none}
+#businessField .chapter.scroll-stack-card{transform-origin:50% 0;transition:none!important}
+#businessField .scroll-stack__slot[data-active=true] .bounce-fan{animation:none}
+#businessField .scroll-stack__slot[data-buried=true] .chapter{pointer-events:none}
+#businessField .scroll-stack__slot:not([data-buried=true]) .chapter{pointer-events:auto}
+#businessField .listings{margin-top:8px}
+#businessField .list-header{margin-top:16px}
+#businessField .listing .art{aspect-ratio:1.65;max-height:clamp(130px,32svh,290px)}
+#businessField .stack-heading{justify-content:center}
+#businessField .bounce-more{margin-top:14px}
+@media(min-width:768px){#businessField .chapter.scroll-stack-card{padding:clamp(24px,3vw,40px)}#businessField .chapter h2{font-size:clamp(34px,4vw,54px)}#businessField .listing .art{aspect-ratio:1.7}}
+@media(max-width:767px){#businessField .chapter.scroll-stack-card{padding:16px}#businessField .listing .art{aspect-ratio:1.13;max-height:clamp(110px,23svh,176px)}#businessField .stack-heading h2{font-size:clamp(21px,6.2vw,30px)}#businessField .bounce-more{margin-top:9px}#businessField .niche-tags{margin-bottom:8px}.flex-row{height:clamp(145px,39vw,200px)}}
+@media(prefers-reduced-motion:reduce){.flex-image{will-change:auto}#businessField .chapter.scroll-stack-card{transform:none!important;filter:none!important}}
+#businessField .scroll-stack__slot[data-buried=true] .stack-mark{visibility:hidden}
