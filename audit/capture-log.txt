@@ -1,0 +1,114 @@
+[
+  {
+    width: 320,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 320,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 360,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 360,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 390,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 390,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 430,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 430,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 768,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 768,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1024,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1024,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1440,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1440,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1920,
+    theme: 'light',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  },
+  {
+    width: 1920,
+    theme: 'dark',
+    overflow: false,
+    errors: [],
+    brokenImages: []
+  }
+]

@@ -1,0 +1,5 @@
+
+> realux-frontend@1.0.0 build
+> node scripts/build.mjs
+
+REALUX redesign candidate: modular static build ready in dist/

@@ -1,0 +1,21 @@
+
+> realux-frontend@1.0.0 test
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+(node:7354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/restoration.spec.js:3:1 › protected gallery, cards and rays are present (828ms)
+  ✓  2 [desktop] › tests/restoration.spec.js:8:1 › search and details work (583ms)
+  ✓  3 [desktop] › tests/restoration.spec.js:12:1 › theme, membership and calculator controls (752ms)
+  ✓  4 [desktop] › tests/restoration.spec.js:18:1 › swipe direction persists and pause freezes both rows (1.3s)
+(node:7662) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile] › tests/restoration.spec.js:3:1 › protected gallery, cards and rays are present (529ms)
+  ✓  6 [mobile] › tests/restoration.spec.js:8:1 › search and details work (653ms)
+  ✓  7 [mobile] › tests/restoration.spec.js:12:1 › theme, membership and calculator controls (705ms)
+  ✓  8 [mobile] › tests/restoration.spec.js:18:1 › swipe direction persists and pause freezes both rows (1.1s)
+
+  8 passed (8.1s)

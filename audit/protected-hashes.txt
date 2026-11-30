@@ -1,0 +1,4 @@
+c6260ddaa461e7a2aeecdc0d54dee5f6ee299ce58be39727dbb015ad7ba14710  src/styles/cards.css
+c6260ddaa461e7a2aeecdc0d54dee5f6ee299ce58be39727dbb015ad7ba14710  previous-version/src/styles/cards.css
+15d644a7feee3618cdf9264f2b88482639f7dcf71f4fb9c9f1c0128db3294077  src/tools/calculations.js
+15d644a7feee3618cdf9264f2b88482639f7dcf71f4fb9c9f1c0128db3294077  previous-version/src/tools/calculations.js

@@ -1,0 +1,27 @@
+
+> realux-frontend@1.0.0 test
+> playwright test
+
+[WebServer] (node:9317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+(node:9329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/restoration.spec.js:3:1 › protected gallery, cards and rays are present (695ms)
+  ✓   2 [desktop] › tests/restoration.spec.js:8:1 › search and details work (734ms)
+  ✓   3 [desktop] › tests/restoration.spec.js:12:1 › theme, membership and calculator controls (629ms)
+  ✓   4 [desktop] › tests/restoration.spec.js:18:1 › swipe direction persists and pause freezes both rows (1.2s)
+  ✓   5 [desktop] › tests/restoration.spec.js:25:1 › scroll trail advances and retracts, reduced motion hides it (1.2s)
+  ✓   6 [desktop] › tests/restoration.spec.js:37:1 › local artwork loads and membership closes with focus return (630ms)
+(node:9482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [mobile] › tests/restoration.spec.js:3:1 › protected gallery, cards and rays are present (558ms)
+  ✓   8 [mobile] › tests/restoration.spec.js:8:1 › search and details work (611ms)
+  ✓   9 [mobile] › tests/restoration.spec.js:12:1 › theme, membership and calculator controls (621ms)
+  ✓  10 [mobile] › tests/restoration.spec.js:18:1 › swipe direction persists and pause freezes both rows (1.1s)
+  ✓  11 [mobile] › tests/restoration.spec.js:25:1 › scroll trail advances and retracts, reduced motion hides it (1.1s)
+  ✓  12 [mobile] › tests/restoration.spec.js:37:1 › local artwork loads and membership closes with focus return (632ms)
+
+  12 passed (11.8s)

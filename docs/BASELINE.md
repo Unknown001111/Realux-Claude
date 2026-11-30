@@ -1,0 +1,4 @@
+# Baseline and recovery
+The root had a simplified vanilla page missing the gallery, rays, search, theme, protected cards and trail. It passed six narrow tests that did not cover those features. V28 modules and calculator tests were present under previous-version. Current root was preserved in Git commit 45a2f53, branch preservation-baseline, legacy-root and backups/realux-pre-master-redesign.tar.gz. Redesign occurs on redesign/master-frontend. Original source ZIP remains in attachments. No V31 source archive was supplied. V32 pack is a PRD, not a source implementation.
+
+Protected restoration approved by the user's subsequent full-control instruction. Components restored individually as modular source, current simplified root retained for recovery. Build/check/test evidence is in audit. No live site was modified.

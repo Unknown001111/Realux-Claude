@@ -1,0 +1,5 @@
+
+> realux-frontend@1.0.0 check
+> node scripts/check.mjs
+
+Syntax and local module references passed.

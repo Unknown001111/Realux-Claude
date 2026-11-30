@@ -1,0 +1,2 @@
+# REALUX maintenance
+Read DESIGN.md, PROTECTED-COMPONENTS.md and the latest user directive before edits. Preserve the dual-row gallery, rays, listing families, wordmark, free-weaving short trail and calculators. Do not reintroduce rotating upper/lower X marks. No stock photography. Do not change protected behavior without explicit approval. Keep modular vanilla JS; no framework migration as a styling shortcut. Run build, calculation tests and production browser tests. Record limitations honestly; never claim a review candidate is a completed production platform.

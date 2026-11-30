@@ -1,0 +1,25 @@
+{
+  "name": "LICENSE.md",
+  "path": "LICENSE.md",
+  "sha": "4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee",
+  "size": 2060,
+  "url": "https://api.github.com/repos/DavidHDev/react-bits/contents/LICENSE.md?ref=main",
+  "html_url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+  "git_url": "https://api.github.com/repos/DavidHDev/react-bits/git/blobs/4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee",
+  "download_url": "https://raw.githubusercontent.com/DavidHDev/react-bits/main/LICENSE.md",
+  "type": "file",
+  "content": "TUlUICsgQ29tbW9ucyBDbGF1c2UgTGljZW5zZSBDb25kaXRpb24gdjEuMAoK\nQ29weXJpZ2h0IChjKSAyMDI2IERhdmlkIEhhegoKUGVybWlzc2lvbiBpcyBo\nZXJlYnkgZ3JhbnRlZCwgZnJlZSBvZiBjaGFyZ2UsIHRvIGFueSBwZXJzb24g\nb2J0YWluaW5nIGEgY29weQpvZiB0aGlzIHNvZnR3YXJlIGFuZCBhc3NvY2lh\ndGVkIGRvY3VtZW50YXRpb24gZmlsZXMgKHRoZSAiU29mdHdhcmUiKSwgdG8g\nZGVhbAppbiB0aGUgU29mdHdhcmUgd2l0aG91dCByZXN0cmljdGlvbiwgaW5j\nbHVkaW5nIHdpdGhvdXQgbGltaXRhdGlvbiB0aGUgcmlnaHRzCnRvIHVzZSwg\nY29weSwgbW9kaWZ5LCBtZXJnZSwgcHVibGlzaCwgYW5kIGRpc3RyaWJ1dGUg\ndGhlIFNvZnR3YXJlICoqYXMgcGFydCBvZiBhbiBhcHBsaWNhdGlvbiwgd2Vi\nc2l0ZSwgb3IgcHJvZHVjdCoqLCBzdWJqZWN0IHRvIHRoZSBmb2xsb3dpbmcg\nY29uZGl0aW9uczoKClRoZSBhYm92ZSBjb3B5cmlnaHQgbm90aWNlIGFuZCB0\naGlzIHBlcm1pc3Npb24gbm90aWNlIHNoYWxsIGJlIGluY2x1ZGVkIGluIGFs\nbApjb3BpZXMgb3Igc3Vic3RhbnRpYWwgcG9ydGlvbnMgb2YgdGhlIFNvZnR3\nYXJlLgoKIyMgQ29tbW9ucyBDbGF1c2UgUmVzdHJpY3Rpb24KCllvdSBtYXkg\ndXNlIHRoaXMgU29mdHdhcmUsIGluY2x1ZGluZyBmb3IgYW55IGNvbW1lcmNp\nYWwgcHVycG9zZSwgKipzbyBsb25nIGFzIHlvdSBkbyBub3Qgc2VsbCwgc3Vi\nbGljZW5zZSwgb3IgcmVkaXN0cmlidXRlIHRoZSBjb21wb25lbnRzIHRoZW1z\nZWx2ZXMtd2hldGhlciBhbG9uZSwgaW4gYSBidW5kbGUsIG9yIGFzIGEgcG9y\ndGVkIHZlcnNpb24uKioKClRoZSBzYW1lIHJlc3RyaWN0aW9uIGNvdmVycyB0\naGUgUmVhY3QgQml0cyB0b29scyAoQmFja2dyb3VuZCBTdHVkaW8sIFRleHR1\ncmUgTGFiLCBTaGFwZSBNYWdpYywgQ2VudGVyIFN0YWdlLCBTb3VuZCBMYWIg\nYW5kIGFueSB0b29scyBhZGRlZCBsYXRlcikgYW5kIHRoZSBzb3VuZHMgaW4g\ndGhlIHNvdW5kIGxpYnJhcnkuICoqWW91IG1heSBub3Qgc2VsbCwgc3VibGlj\nZW5zZSwgb3IgcmVkaXN0cmlidXRlIHRoZSB0b29scyBvciB0aGUgc291bmRz\nIHRoZW1zZWx2ZXMsIG9yIG9mZmVyIHRoZSB0b29scyBvciBhIHN1YnN0YW50\naWFsbHkgc2ltaWxhciBjb3B5IG9mIHRoZW0gYXMgYSBob3N0ZWQgc2Vydmlj\nZS13aGV0aGVyIGFsb25lLCBpbiBhIGJ1bmRsZSwgb3IgYXMgYSBwb3J0ZWQg\ndmVyc2lvbi4qKgoKV2hhdCB5b3UgbWFrZSB3aXRoIHRoZSB0b29scyBpcyB5\nb3VycyB0byB1c2UuIFlvdSBjYW4gdXNlIGV4cG9ydGVkIGNvZGUsIGltYWdl\ncywgdmlkZW9zLCBhbmQgYXVkaW8gZmlsZXMgaW4gYW55IHBlcnNvbmFsIG9y\nIGNvbW1lcmNpYWwgYXBwbGljYXRpb24sIHdlYnNpdGUsIG9yIHByb2R1Y3Qs\nIGluY2x1ZGluZyBwYWlkIG9uZXMuICoqWW91IG1heSBub3Qgc2VsbCBvciBy\nZWRpc3RyaWJ1dGUgdGhlIGV4cG9ydHMgb24gdGhlaXIgb3duLCBlaXRoZXIg\naW5kaXZpZHVhbGx5IG9yIGFzIHRoZSBwcm9kdWN0IGl0c2VsZiwgc3VjaCBh\ncyBhIHNvdW5kLCB0ZXh0dXJlLCBiYWNrZ3JvdW5kLCBvciB0ZW1wbGF0ZSBw\nYWNrLioqCgojIyBObyBXYXJyYW50eQoKVEhFIFNPRlRXQVJFIElTIFBST1ZJ\nREVEICJBUyBJUyIsIFdJVEhPVVQgV0FSUkFOVFkgT0YgQU5ZIEtJTkQsIEVY\nUFJFU1MgT1IKSU1QTElFRCwgSU5DTFVESU5HIEJVVCBOT1QgTElNSVRFRCBU\nTyBUSEUgV0FSUkFOVElFUyBPRiBNRVJDSEFOVEFCSUxJVFksCkZJVE5FU1Mg\nRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFIEFORCBOT05JTkZSSU5HRU1FTlQu\nIElOIE5PIEVWRU5UIFNIQUxMIFRIRQpBVVRIT1JTIE9SIENPUFlSSUdIVCBI\nT0xERVJTIEJFIExJQUJMRSBGT1IgQU5ZIENMQUlNLCBEQU1BR0VTIE9SIE9U\nSEVSCkxJQUJJTElUWSwgV0hFVEhFUiBJTiBBTiBBQ1RJT04gT0YgQ09OVFJB\nQ1QsIFRPUlQgT1IgT1RIRVJXSVNFLCBBUklTSU5HIEZST00sCk9VVCBPRiBP\nUiBJTiBDT05ORUNUSU9OIFdJVEggVEhFIFNPRlRXQVJFIE9SIFRIRSBVU0Ug\nT1IgT1RIRVIgREVBTElOR1MgSU4gVEhFClNPRlRXQVJFLgo=\n",
+  "encoding": "base64",
+  "_links": {
+    "self": "https://api.github.com/repos/DavidHDev/react-bits/contents/LICENSE.md?ref=main",
+    "git": "https://api.github.com/repos/DavidHDev/react-bits/git/blobs/4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee",
+    "html": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md"
+  },
+  "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+  }
+}

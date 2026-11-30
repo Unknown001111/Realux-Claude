@@ -1,0 +1,5 @@
+
+> realux-frontend@1.0.0 test:calculations
+> node tests/calculations.mjs
+
+14 numerical and input-validation checks passed.
