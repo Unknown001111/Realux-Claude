@@ -1,0 +1,36 @@
+/* Unpainted path is geometry only. No ghost line or initial round-cap dot. */
+#businessField .journey-ribbon .ribbon-track{display:none!important}
+#businessField .journey-ribbon .ribbon-progress{stroke:var(--route-fill);stroke-linecap:butt;stroke-linejoin:round;fill:none;stroke-dashoffset:0}
+#businessField .journey-ribbon .ribbon-tip,#businessField .journey-ribbon .ribbon-contour{stroke:none;fill:var(--route-fill)}
+#businessField .journey-banner{clip-path:none;background:transparent;isolation:isolate;color:var(--ink);visibility:hidden;perspective:380px;padding:6px 14px;max-width:calc(100vw - 76px)}
+#businessField .journey-banner::before{content:'';position:absolute;inset:0;background:var(--route-fill);border-radius:4px;transform:scaleX(var(--banner-progress,0));transform-origin:center;opacity:var(--banner-progress,0);z-index:-1}
+#businessField .journey-banner[data-assembled=true]{color:#210B2C}
+#businessField .route-character{transform-origin:center 70%;backface-visibility:hidden}
+#arrival .word-art.wordmark-assembly{overflow:visible}
+.wordmark-assembly g>path{transform-box:fill-box;transform-origin:center;animation:realux-wordmark-assemble 620ms cubic-bezier(.2,.8,.24,1) var(--letter-delay,0ms) both}
+@keyframes realux-wordmark-assemble{from{transform:translate(var(--letter-x),var(--letter-y)) scale(.84)}to{transform:translate(0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.wordmark-assembly g>path{animation:none!important;transform:none!important}#businessField .journey-banner{visibility:visible}}
+/* Skiper26 rectangle variant, directional counterpart when switching back. */
+html[data-theme-wipe=down]::view-transition-new(root){animation-name:realux-theme-wipe-down}
+@keyframes realux-theme-wipe-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){html[data-theme-wipe=down]::view-transition-new(root){animation:none}}
+/* Reduced motion: static category icons and readable names; no decorative trail. */
+@media(prefers-reduced-motion:reduce){#businessField .journey-ribbon .ribbon-progress,#businessField .journey-ribbon .ribbon-tip{visibility:hidden!important}}
+/* V26: no box wipe; the new theme expands from the actual control. */
+html[data-theme-wipe=circle]::view-transition-new(root){animation:realux-theme-circle 680ms cubic-bezier(.22,.72,.22,1) both}
+@keyframes realux-theme-circle{from{clip-path:circle(0 at var(--theme-origin))}to{clip-path:circle(var(--theme-radius) at var(--theme-origin))}}
+#theme svg{overflow:visible}#theme svg g{transform-origin:12px 12px;transition:transform 300ms cubic-bezier(.2,.7,.2,1),opacity 180ms ease}
+#theme .theme-sun{opacity:1;transform:rotate(0) scale(1)}#theme .theme-moon{opacity:0;transform:rotate(-75deg) scale(.65)}
+body.dark #theme .theme-sun{opacity:0;transform:rotate(75deg) scale(.65)}body.dark #theme .theme-moon{opacity:1;transform:rotate(0) scale(1)}
+#businessField .journey-ribbon .ribbon-progress{stroke-linecap:round}
+#businessField .ribbon-intro h2{position:relative;z-index:1}
+#businessField .journey-banner{color:var(--ink);padding:6px 0;perspective:500px;overflow:visible}
+#businessField .journey-banner::before{display:none}
+#businessField .journey-banner[data-assembled=true]{color:var(--ink)}
+#businessField .route-character{backface-visibility:visible;transform-origin:center}
+.wordmark-assembly g>path{animation-duration:900ms;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes realux-wordmark-assemble{from{transform:translate(var(--letter-x),var(--letter-y)) scale(.75)}to{transform:translate(0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){html[data-theme-wipe=circle]::view-transition-new(root){animation:none}#theme svg g{transition:none}}
+/* Keep letters readable at the route intersection without a coloured pill. */
+#businessField .journey-banner[data-assembled=true]{background:var(--bg);padding-inline:8px}
+#businessField .ribbon-intro p{position:relative;z-index:1;background:var(--bg);width:fit-content}

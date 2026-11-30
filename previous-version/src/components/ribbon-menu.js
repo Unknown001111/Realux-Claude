@@ -1,0 +1,13 @@
+import { $, reduce } from '../core/dom.js';
+const menu=$('#menuDialog'), opener=$('#menuBtn');
+menu.classList.add('ribbon-menu');menu.setAttribute('aria-labelledby','ribbonMenuTitle');menu.querySelector('h2').id='ribbonMenuTitle';
+const route=document.createElement('nav');route.className='menu-route';route.setAttribute('aria-label','Business categories');
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('preserveAspectRatio','none');svg.innerHTML='<path class="menu-track"/><path class="menu-trail" pathLength="1"/>';route.append(svg);
+const names=['Developers','Construction companies','Furniture suppliers','Interior designers','Material suppliers','Architects & professionals'];
+const links=[...menu.querySelectorAll('a')];
+const details=['Projects & development','Build & execution','Products & collections','Spaces & styling','Finishes & supplies','Planning & expertise'];
+links.forEach((link,i)=>{link.classList.add('route-stop');link.style.setProperty('--i',i);link.replaceChildren();const pin=document.createElement('span');pin.className='route-pin';pin.textContent=String(i+1).padStart(2,'0');const content=document.createElement('span');content.className='route-copy';const label=document.createElement('strong');label.textContent=names[i];const sub=document.createElement('small');sub.textContent=details[i];content.append(label,sub);link.append(pin,content);route.append(link);link.addEventListener('click',()=>menu.close());});
+menu.querySelector('.dialog-head').after(route);
+function layout(){const r=route.getBoundingClientRect();if(!r.width||!r.height)return;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const pts=links.map(a=>{const b=a.querySelector('.route-pin').getBoundingClientRect();return [b.left+b.width/2-r.left,b.top+b.height/2-r.top]});let d=`M ${r.width/2} 0 Q ${pts[0][0]} 0 ${pts[0].join(' ')}`;for(let i=1;i<pts.length;i++){const [x,y]=pts[i], [px,py]=pts[i-1], mid=(py+y)/2;d+=` C ${px} ${mid} ${x} ${mid} ${x} ${y}`;}const [x,y]=pts.at(-1);d+=` Q ${x} ${r.height} ${r.width/2} ${r.height}`;svg.querySelectorAll('path').forEach(p=>p.setAttribute('d',d));}
+function open(){if(menu.open)return;menu.showModal();opener.setAttribute('aria-expanded','true');layout();menu.querySelector('.close').focus({preventScroll:true});}
+opener.setAttribute('aria-controls',menu.id);opener.setAttribute('aria-expanded','false');opener.addEventListener('click',open);$('#endMenu').addEventListener('click',open);menu.addEventListener('close',()=>opener.setAttribute('aria-expanded','false'));new ResizeObserver(()=>{if(menu.open)layout()}).observe(route);

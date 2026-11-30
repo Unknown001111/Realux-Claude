@@ -1,0 +1,12 @@
+/* Skiper26: bottom-up rectangular theme wipe; no blur or GIF masks. */
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:realux-theme-wipe 480ms cubic-bezier(.22,.75,.22,1) both;mix-blend-mode:normal}
+@keyframes realux-theme-wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+/* Skiper31: category label geometry; V25 adds a one-time wordmark intro. */
+#businessField .journey-banner{perspective:320px;overflow:visible;line-height:1.35}
+.route-word{display:inline-block;white-space:nowrap}
+.route-character{display:inline-block;transform-origin:center 70%;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.route-character{transform:none!important}#businessField .journey-banner{clip-path:none!important}}
+
+.motion-credit{display:block;font-size:11px;color:var(--muted);margin-top:12px}

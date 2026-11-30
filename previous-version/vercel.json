@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"npm install --ignore-scripts","buildCommand":"npm run build","outputDirectory":"dist"}
