@@ -1,0 +1,19 @@
+
+> realux-frontend@1.0.0 test
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+(node:3911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/site.spec.js:10:1 › journey links select the right business category (636ms)
+  ✓  2 [desktop] › tests/site.spec.js:15:1 › planning tools calculate and switch (503ms)
+  ✓  3 [desktop] › tests/site.spec.js:22:1 › layout fits the viewport (373ms)
+(node:4019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [mobile] › tests/site.spec.js:10:1 › journey links select the right business category (563ms)
+  ✓  5 [mobile] › tests/site.spec.js:15:1 › planning tools calculate and switch (468ms)
+  ✓  6 [mobile] › tests/site.spec.js:22:1 › layout fits the viewport (316ms)
+
+  6 passed (4.5s)
