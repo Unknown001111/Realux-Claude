@@ -10,40 +10,50 @@ export function openingPath(w,end){
  const x=953.797*sx+ox,y=561.655*sy+oy;
  return `${d} C ${x} ${y+(end-y)*.5} ${w*.5} ${end-28} ${w*.5} ${end}`;
 }
-// Long flowing, alternating curves between stops. `reach` is how far the curve may swing from the centre line.
+// Each floor has its own approach, overhang and return. Scroll advances by
+// distance travelled within that floor, so the pen is free to climb in Y.
+const floors = [
+  [[.14,.07],[-.06,.33],[.08,.21],[.72,.42],[1.04,.57],[.91,.78]],
+  [[.98,.12],[.76,.24],[.85,.15],[.19,.38],[-.04,.65],[.13,.82]],
+  [[.04,.12],[.32,.32],[.68,.20],[1.05,.48],[.82,.70],[.37,.75]],
+  [[.14,.18],[-.05,.42],[.08,.26],[.89,.48],[.96,.77]],
+  [[1.04,.14],[.90,.33],[.58,.21],[.04,.52],[-.04,.70],[.21,.82]],
+  [[.13,.09],[.54,.27],[.83,.17],[1.04,.39],[.68,.67],[.22,.85]]
+];
 
-// A small seeded generator keeps the hand-made wobble the same on every load and every device.
-function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
-
-// The weave: wide, unequal sweeps from one side of the screen to the other, always travelling downwards.
-// Sweeps meet the edges with a vertical tangent, so the turns are soft; some overshoot the screen a little.
-// Because y never goes backwards, scroll position maps cleanly onto the pen: map(y) is the distance along the path at height y.
-export function weave(w,startY,endY,phone,seed=11){
- const r=rng(seed),c=w/2,segs=[];
- let p=[c,startY],tan=[0,1],side=r()<.5?-1:1;
- while(p[1]<endY+300){
-  const dy=(phone?170:210)+r()*(phone?110:130),reach=c*(.86+r()*.26);
-  const a=dy*(.3+r()*.18),b=dy*(.3+r()*.18),p1=[c+side*reach,p[1]+dy];
-  const c1=[p[0]+tan[0]*a,p[1]+tan[1]*a];
-  const lean=(r()-.5)*w*.05,c2=[p1[0]+lean,p1[1]-b];
-  segs.push([p,c1,c2,p1]);
-  // Next sweep leaves in the direction this one arrived, so the line has no corners.
-  const vx=p1[0]-c2[0],vy=p1[1]-c2[1],n=Math.hypot(vx,vy)||1;tan=[vx/n,vy/n];p=p1;side*=-1;
+export function weave(width, start, end, boundaries) {
+ const points = [[width / 2, start]];
+ const checkpoints = [[start, 0]];
+ const commands = [];
+ let length = 0;
+ for (const [i, top] of boundaries.slice(0,-1).entries()) {
+   const bottom = boundaries[i+1];
+   for (const [x,y] of floors[i % floors.length]) points.push([x*width, top+y*(bottom-top)]);
+   checkpoints.push([bottom, points.length-1]);
  }
- const f=n=>Math.round(n*10)/10;
- const d=`M ${f(segs[0][0][0])} ${f(segs[0][0][1])} `+segs.map(([,c1,c2,p1])=>`C ${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p1[0])} ${f(p1[1])}`).join(' ');
- // Arc length against height, from the same curves (no DOM measuring).
- const ys=[startY],ds=[0];let len=0,last=segs[0][0];
- for(const [p0,c1,c2,p1] of segs)for(let i=1;i<=40;i++){
-  const t=i/40,u=1-t,x=u*u*u*p0[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*p1[0],y=u*u*u*p0[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*p1[1];
-  len+=Math.hypot(x-last[0],y-last[1]);last=[x,y];ys.push(y);ds.push(len);
+ points.push([width*.55,end]);
+ checkpoints.at(-1)[1]=points.length-1;
+ const distances=[0];
+ for(let i=0;i<points.length-1;i++){
+   const a=points[i], b=points[i+1], prev=points[Math.max(0,i-1)], next=points[Math.min(points.length-1,i+2)];
+   const c=a.map((v,k)=>v+(b[k]-prev[k])/6), d=b.map((v,k)=>v-(next[k]-a[k])/6);
+   commands.push('C '+[...c,...d,...b].join(' '));
+   let last=a;
+   for(let j=1;j<=24;j++){
+     const t=j/24,u=1-t;
+     const point=a.map((v,k)=>u*u*u*v+3*u*u*t*c[k]+3*u*t*t*d[k]+t*t*t*b[k]);
+     length+=Math.hypot(point[0]-last[0],point[1]-last[1]); last=point;
+   }
+   distances.push(length);
  }
- const map=y=>{
-  if(y<=ys[0])return 0;if(y>=ys[ys.length-1])return len;
-  let lo=0,hi=ys.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(ys[mid]<=y)lo=mid;else hi=mid;}
-  const t=(y-ys[lo])/Math.max(1e-6,ys[hi]-ys[lo]);return ds[lo]+(ds[hi]-ds[lo])*t;
- };
- return {d,len,map};
+ function map(y){
+   if(y<=start)return 0;
+   if(y>=end)return length;
+   const i=checkpoints.findIndex(([stop])=>stop>y);
+   const [top,a]=checkpoints[i-1], [bottom,b]=checkpoints[i];
+   return distances[a]+(distances[b]-distances[a])*(y-top)/(bottom-top);
+ }
+ return {d:'M '+points[0].join(' ')+' '+commands.join(' '),len:length,map};
 }
 
 // A tapered trail: SLICES overlapping dashes of one path, each a little thicker than the one behind it.

@@ -6,8 +6,9 @@ import { openingPath, weave, createTrail } from './scroll-stroke.js';
 import { createNameIntro } from './scroll-characters.js';
 const ns='http://www.w3.org/2000/svg';
 const svg=document.createElementNS(ns,'svg');svg.classList.add('journey-ribbon');svg.setAttribute('aria-hidden','true');stack.prepend(svg);
-const lead=document.createElement('header');lead.className='ribbon-intro';lead.innerHTML='<h2>Every space starts<br>with a connection.</h2><p>From the first blueprint to the finishing touches, discover the businesses that bring it all together.</p>';stack.prepend(lead);
+const lead=document.createElement('header');lead.className='ribbon-intro';lead.innerHTML='<h2>Browse by trade</h2>';stack.prepend(lead);
 const defs=document.createElementNS(ns,'defs');svg.append(defs);
+const architecture=document.createElementNS(ns,'g');svg.append(architecture);
 const trails=[];let dirty=true,top=0,stops=[];
 const nodes=slots.map((s,i)=>{
  s.mark.remove();
@@ -31,8 +32,30 @@ function measure(){
  const firstTop=nodes[0].s.slot.getBoundingClientRect().top-box.top,open=Math.max(280,firstTop-24);
  // the supplied scribble has tight loops, so its stroke is lighter
  trails.push(Object.assign(createTrail(svg,openingPath(w,open),{start:0,end:open,width:phone?11:width*.8}),{tail:.5}));
- const wv=weave(w,open,h,phone);
+ const plates=slots.map(({slot})=>slot.getBoundingClientRect());
+ architecture.replaceChildren();
+ let mask=defs.querySelector('#slab-occlusion');
+ if(!mask){mask=document.createElementNS(ns,'mask');mask.id='slab-occlusion';mask.setAttribute('maskUnits','userSpaceOnUse');defs.append(mask);}
+ function rectangle(parent,x,y,width,height,r,fill){
+   const rect=document.createElementNS(ns,'rect');
+   for(const [name,value] of Object.entries({x,y,width,height,rx:r,fill}))rect.setAttribute(name,value);
+   parent.append(rect);
+   return rect;
+ }
+ mask.replaceChildren();
+ rectangle(mask,0,0,w,h,0,'white');
+ plates.forEach((plate,i)=>{
+   const x=plate.left-box.left-8, y=plate.top-box.top-12, width=plate.width+16,height=plate.height+24;
+   rectangle(architecture,x,y+3,width,height,24,'var(--line)');
+   rectangle(architecture,x,y,width,height,24,'var(--surface)');
+   // Leave the rim and a different landing at each end exposed to the ink.
+   const landing=i%2===0?42:20;
+   rectangle(mask,x+8,y+landing,width-16,height-landing-18,17,'black');
+ });
+ const boundaries=[open,...plates.slice(1).map(p=>p.top-box.top-24),h];
+ const wv=weave(w,open,h,boundaries);
  trails.push(Object.assign(createTrail(svg,wv.d,{start:open,end:h,width,len:wv.len,map:wv.map}),{tail:.34}));
+ trails.at(-1).group.setAttribute("mask","url(#slab-occlusion)");
  nodes.forEach((n,i)=>{
   const a=stops[i];n.last=-1;
   n.starts=states[i+1].map((shape,k)=>stripPoints(shape,k,n.paths.length,(width*.7)/(2*(a.size/100))));

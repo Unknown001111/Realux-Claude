@@ -4,7 +4,6 @@ import { states } from '../data/morph-shapes.js';
 import { businesses } from '../data/businesses.js';
 export const stack=$('#businessField');
 const NS='http://www.w3.org/2000/svg';
-const categoryArt=['development','construction','furniture','interior','materials','architecture-tools'];
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const icon={
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/></svg>',
@@ -24,10 +23,15 @@ function artFor(button,entry,i,width){
  let art=button.querySelector('.art');
  if(!art){art=el('span','art');art.append(fallbackArt(i));}
  art.removeAttribute('data-image-prompt');
- if(true){
-  const photo=new Image();photo.alt='';photo.decoding='async';photo.loading='lazy';photo.className='stock-photo';
-  photo.addEventListener('error',()=>photo.remove(),{once:true});photo.src=`assets/${categoryArt[i]}.webp`;photo.width=480;photo.height=466;art.append(photo);
- }
+ const listingNumber=businesses[i].listings.indexOf(entry)+1;
+ const photo=new Image();
+ photo.alt='';
+ photo.decoding='async';
+ photo.loading='lazy';
+ photo.className='stock-photo';
+ photo.addEventListener('error',()=>photo.remove(),{once:true});
+ photo.src=`assets/listing-${i+1}-${listingNumber}.webp`;
+ art.append(photo);
  return art;
 }
 function base(button,entry,niche,label){
